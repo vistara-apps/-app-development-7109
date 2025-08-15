@@ -7,12 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: 'hsl(210, 70%, 50%)',
-        accent: 'hsl(160, 70%, 50%)',
-        bg: 'hsl(210, 30%, 95%)',
-        surface: 'hsl(0, 0%, 100%)',
-        text: 'hsl(210, 30%, 20%)',
-        muted: 'hsl(210, 30%, 50%)',
+        'bg': 'hsl(210, 30%, 95%)',
+        'text': 'hsl(210, 30%, 20%)',
+        'muted': 'hsl(210, 30%, 50%)',
+        'accent': 'hsl(160, 70%, 50%)',
+        'primary': 'hsl(210, 70%, 50%)',
+        'surface': 'hsl(0, 0%, 100%)',
       },
       borderRadius: {
         'sm': '6px',
@@ -29,13 +29,9 @@ export default {
       boxShadow: {
         'card': '0 8px 24px hsla(0, 0%, 0%, 0.12)',
       },
-      transitionDuration: {
-        '250': '250ms',
-        '400': '400ms',
-      },
       animation: {
-        'fade-in': 'fadeIn 0.25s cubic-bezier(0.22,1,0.36,1)',
-        'slide-up': 'slideUp 0.4s cubic-bezier(0.22,1,0.36,1)',
+        'fade-in': 'fadeIn 250ms cubic-bezier(0.22,1,0.36,1)',
+        'slide-up': 'slideUp 400ms cubic-bezier(0.22,1,0.36,1)',
       },
       keyframes: {
         fadeIn: {

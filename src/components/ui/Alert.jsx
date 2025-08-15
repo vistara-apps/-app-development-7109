@@ -1,28 +1,42 @@
 import React from 'react'
-import { AlertCircle, CheckCircle, Info, AlertTriangle } from 'lucide-react'
-import clsx from 'clsx'
+import { cn } from '../../lib/utils'
+import { cva } from 'class-variance-authority'
 
-const Alert = ({ type = 'info', title, message, className = '' }) => {
-  const icons = {
-    info: Info,
-    warning: AlertTriangle,
-    error: AlertCircle,
-    success: CheckCircle,
+const alertVariants = cva(
+  "relative w-full rounded-lg border p-4",
+  {
+    variants: {
+      variant: {
+        info: "bg-blue-50 text-blue-900 border-blue-200",
+        warning: "bg-yellow-50 text-yellow-900 border-yellow-200",
+        error: "bg-red-50 text-red-900 border-red-200",
+        success: "bg-green-50 text-green-900 border-green-200",
+      },
+    },
+    defaultVariants: {
+      variant: "info",
+    },
   }
+)
 
-  const Icon = icons[type]
+const Alert = React.forwardRef(({ className, variant, ...props }, ref) => (
+  <div
+    ref={ref}
+    role="alert"
+    className={cn(alertVariants({ variant }), className)}
+    {...props}
+  />
+))
 
-  return (
-    <div className={clsx('alert', `alert-${type}`, className)}>
-      <div className="flex items-start space-x-3">
-        <Icon className="h-5 w-5 flex-shrink-0 mt-0.5" />
-        <div>
-          {title && <h4 className="font-medium">{title}</h4>}
-          {message && <p className={title ? 'mt-1' : ''}>{message}</p>}
-        </div>
-      </div>
-    </div>
-  )
-}
+const AlertDescription = React.forwardRef(({ className, ...props }, ref) => (
+  <div
+    ref={ref}
+    className={cn("text-sm [&_p]:leading-relaxed", className)}
+    {...props}
+  />
+))
 
-export default Alert
+Alert.displayName = "Alert"
+AlertDescription.displayName = "AlertDescription"
+
+export { Alert, AlertDescription }

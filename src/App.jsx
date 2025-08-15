@@ -1,39 +1,28 @@
 import React from 'react'
 import { Routes, Route } from 'react-router-dom'
 import { AuthProvider } from './contexts/AuthContext'
-import { StreamProvider } from './contexts/StreamContext'
+import { ClipProvider } from './contexts/ClipContext'
 import AppShell from './components/layout/AppShell'
-import Landing from './pages/Landing'
-import Dashboard from './pages/Dashboard'
-import Clips from './pages/Clips'
-import Pricing from './pages/Pricing'
-import Login from './pages/Login'
-import Signup from './pages/Signup'
-import ProtectedRoute from './components/auth/ProtectedRoute'
+import HomePage from './pages/HomePage'
+import DashboardPage from './pages/DashboardPage'
+import ClipsPage from './pages/ClipsPage'
+import SettingsPage from './pages/SettingsPage'
+import PricingPage from './pages/PricingPage'
 
 function App() {
   return (
     <AuthProvider>
-      <StreamProvider>
+      <ClipProvider>
         <AppShell>
           <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/login" element={<Login />} />
-            <Route path="/signup" element={<Signup />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/dashboard" element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            } />
-            <Route path="/clips" element={
-              <ProtectedRoute>
-                <Clips />
-              </ProtectedRoute>
-            } />
+            <Route path="/" element={<HomePage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/clips" element={<ClipsPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
           </Routes>
         </AppShell>
-      </StreamProvider>
+      </ClipProvider>
     </AuthProvider>
   )
 }

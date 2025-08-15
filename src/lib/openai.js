@@ -6,50 +6,29 @@ const openai = new OpenAI({
   dangerouslyAllowBrowser: true,
 })
 
-export const analyzeChat = async (chatMessages) => {
+export const analyzeHypeMoment = async (chatMessages) => {
   try {
-    const response = await openai.chat.completions.create({
-      model: 'google/gemini-2.0-flash-001',
+    const completion = await openai.chat.completions.create({
+      model: "google/gemini-2.0-flash-001",
       messages: [
         {
-          role: 'system',
-          content: 'You are an expert at analyzing live stream chat messages to detect moments of peak engagement and excitement. Analyze the chat messages and identify the most hype moments based on message frequency, excitement keywords, emotes, and overall energy.'
+          role: "system",
+          content: "You are an AI that analyzes live stream chat messages to detect moments of peak engagement and excitement. Respond with a JSON object containing 'isHypeMoment' (boolean), 'confidence' (0-1), and 'reason' (string explaining why this is or isn't a hype moment)."
         },
         {
-          role: 'user',
-          content: `Analyze these chat messages and identify hype moments: ${JSON.stringify(chatMessages)}`
+          role: "user",
+          content: `Analyze these chat messages for hype moments: ${JSON.stringify(chatMessages)}`
         }
       ],
+      max_tokens: 200,
       temperature: 0.3,
     })
-    
-    return response.choices[0].message.content
+
+    return JSON.parse(completion.choices[0].message.content)
   } catch (error) {
-    console.error('Error analyzing chat:', error)
-    throw error
+    console.error('Error analyzing hype moment:', error)
+    return { isHypeMoment: false, confidence: 0, reason: 'Analysis failed' }
   }
 }
 
-export const generateClipDescription = async (hypeContext) => {
-  try {
-    const response = await openai.chat.completions.create({
-      model: 'google/gemini-2.0-flash-001',
-      messages: [
-        {
-          role: 'system',
-          content: 'Create engaging, viral-ready descriptions for social media clips based on the hype moment context. Keep it under 280 characters and include relevant hashtags.'
-        },
-        {
-          role: 'user',
-          content: `Create a description for this hype moment: ${hypeContext}`
-        }
-      ],
-      temperature: 0.7,
-    })
-    
-    return response.choices[0].message.content
-  } catch (error) {
-    console.error('Error generating description:', error)
-    throw error
-  }
-}
+export default openai

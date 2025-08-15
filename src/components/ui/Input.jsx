@@ -1,27 +1,20 @@
 import React from 'react'
-import clsx from 'clsx'
+import { cn } from '../../lib/utils'
 
-const Input = ({ label, error, className = '', ...props }) => {
+const Input = React.forwardRef(({ className, type, ...props }, ref) => {
   return (
-    <div className="space-y-2">
-      {label && (
-        <label className="block text-sm font-medium text-text">
-          {label}
-        </label>
+    <input
+      type={type}
+      className={cn(
+        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        className
       )}
-      <input
-        className={clsx(
-          'input',
-          error && 'border-red-500 focus:ring-red-500',
-          className
-        )}
-        {...props}
-      />
-      {error && (
-        <p className="text-sm text-red-600">{error}</p>
-      )}
-    </div>
+      ref={ref}
+      {...props}
+    />
   )
-}
+})
+
+Input.displayName = "Input"
 
 export default Input

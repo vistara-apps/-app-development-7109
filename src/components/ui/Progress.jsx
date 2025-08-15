@@ -1,34 +1,39 @@
 import React from 'react'
-import clsx from 'clsx'
+import { cn } from '../../lib/utils'
 
-const Progress = ({ variant = 'linear', value = 0, size = 'md', className = '' }) => {
-  if (variant === 'circular') {
-    const radius = 20
-    const circumference = 2 * Math.PI * radius
+const Progress = React.forwardRef(({ className, value, variant = "linear", ...props }, ref) => {
+  if (variant === "circular") {
+    const circumference = 2 * Math.PI * 45
+    const strokeDasharray = circumference
     const strokeDashoffset = circumference - (value / 100) * circumference
 
     return (
-      <div className={clsx('relative', className)}>
-        <svg className="transform -rotate-90 w-12 h-12" viewBox="0 0 50 50">
+      <div className={cn("relative w-16 h-16", className)}>
+        <svg
+          className="w-full h-full transform -rotate-90"
+          viewBox="0 0 100 100"
+          ref={ref}
+          {...props}
+        >
           <circle
-            cx="25"
-            cy="25"
-            r={radius}
+            cx="50"
+            cy="50"
+            r="45"
             stroke="currentColor"
-            strokeWidth="4"
-            fill="none"
+            strokeWidth="10"
+            fill="transparent"
             className="text-gray-200"
           />
           <circle
-            cx="25"
-            cy="25"
-            r={radius}
+            cx="50"
+            cy="50"
+            r="45"
             stroke="currentColor"
-            strokeWidth="4"
-            fill="none"
-            strokeDasharray={circumference}
+            strokeWidth="10"
+            fill="transparent"
+            strokeDasharray={strokeDasharray}
             strokeDashoffset={strokeDashoffset}
-            className="text-primary transition-all duration-300"
+            className="text-primary transition-all duration-300 ease-out"
           />
         </svg>
         <div className="absolute inset-0 flex items-center justify-center">
@@ -38,20 +43,20 @@ const Progress = ({ variant = 'linear', value = 0, size = 'md', className = '' }
     )
   }
 
-  const sizeClasses = {
-    sm: 'h-2',
-    md: 'h-3',
-    lg: 'h-4',
-  }
-
   return (
-    <div className={clsx('w-full bg-gray-200 rounded-full overflow-hidden', sizeClasses[size], className)}>
+    <div
+      ref={ref}
+      className={cn("relative h-4 w-full overflow-hidden rounded-full bg-gray-200", className)}
+      {...props}
+    >
       <div
-        className="h-full bg-primary transition-all duration-300 ease-out"
-        style={{ width: `${Math.min(100, Math.max(0, value))}%` }}
+        className="h-full w-full flex-1 bg-primary transition-all duration-300 ease-out"
+        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
       />
     </div>
   )
-}
+})
+
+Progress.displayName = "Progress"
 
 export default Progress
